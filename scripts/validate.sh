@@ -18,6 +18,14 @@ HOST_TS_NAME="${HOST_TS_NAME:-homelab}"
 WEB="web.${TAILNET_DNS}"
 HOST="${HOST_TS_NAME}.${TAILNET_DNS}"
 
+# This script tests the setup FROM A CLIENT (e.g. your Mac). On homelab itself the
+# policy deliberately hides web (tag:server has no grant to tag:web), so most checks
+# would fail for the right reason. Refuse to run there.
+self_name="$("$TS" status --peers=false 2>/dev/null | awk 'NR==1{print $2}')"
+if [[ "$self_name" == "$HOST_TS_NAME" || "$self_name" == "web" ]]; then
+  die "this is '$self_name', a server node. Run make validate / validate-quick from a client on the tailnet, such as your Mac."
+fi
+
 mkdir -p "$REPO_ROOT/evidence"
 stamp="$(date +%Y%m%d-%H%M%S)"
 EVIDENCE="$REPO_ROOT/evidence/validation-$stamp.md"
