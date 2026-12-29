@@ -3,7 +3,7 @@
 
 COMPOSE := docker compose --env-file .env -f web/compose.yaml
 
-.PHONY: help policy-check policy keys host up down logs status validate validate-quick clean demo-break
+.PHONY: help policy-check policy keys host up down logs status validate validate-quick clean demo-break autostart
 
 help:
 	@echo "Client side (Mac):"
@@ -20,6 +20,7 @@ help:
 	@echo "  make logs          follow cafe, helper + sidecar logs"
 	@echo "  make down          stop the service (node state is kept)"
 	@echo "  make clean         stop and delete node state (node must be re-keyed)"
+	@echo "  make autostart     install a boot-time service that rebuilds the stack after Docker starts"
 
 # ---- client side -----------------------------------------------------------
 policy-check:
@@ -65,3 +66,6 @@ clean:
 
 demo-break:
 	bash ./scripts/demo-break-policy.sh
+
+autostart:
+	sudo bash ./scripts/install-autostart.sh

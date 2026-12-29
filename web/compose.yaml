@@ -39,7 +39,7 @@ services:
     cap_add:
       - net_admin
       - net_raw
-    restart: unless-stopped
+    restart: always
     healthcheck:
       test: ["CMD", "tailscale", "status", "--peers=false"]
       interval: 30s
@@ -53,7 +53,7 @@ services:
     network_mode: service:ts-web    # share the sidecar's network namespace
     depends_on:
       - ts-web
-    restart: unless-stopped
+    restart: always
 
   identity:
     build: ./app
@@ -65,7 +65,7 @@ services:
       - APP_ENV=homelab
     depends_on:
       - ts-web
-    restart: unless-stopped
+    restart: always
 
 volumes:
   ts-web-state:
